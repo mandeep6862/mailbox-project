@@ -1,0 +1,105 @@
+.left-nav {
+  width: 260px;
+  background: #ffffff;
+  border-right: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 14px 12px;
+  height: calc(100vh - 24px); /* account for outer gutter padding */
+  overflow-y: auto; /* allow scroll if content grows */
+}
+
+/* Light panel behind menu + folders like reference */
+.nav-surface {
+  background: #f3f8fc;
+  border-radius: 12px;
+  padding: 12px;
+  /* match inner left inset used by menu/folder rows */
+  padding-left: 12px;
+  margin-bottom: 14px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.profile .avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.profile .name { font-weight: 700; color: #1d4ed8; }
+.profile .email { font-size: 12px; color: #6b7280; }
+
+.menu { display: flex; flex-direction: column; gap: 4px; margin-bottom: 18px; }
+.menu-item {
+  position: relative;
+  display: flex; align-items: center; gap: 12px;
+  min-height: 40px;
+  padding: 8px 12px; border-radius: 10px; border: none; background: transparent; cursor: pointer; text-align: left;
+}
+.menu-item .label { flex: 1; font-weight: 500; color: #374151; }
+.menu-item .badge { background: #ff5a65; color: #fff; font-size: 12px; padding: 2px 10px; border-radius: 999px; }
+.menu-item:hover { background: #f3f4f6; }
+.menu-item.active { background: #eaf4ff; color: #1d4ed8; }
+.menu-item.active::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  border-radius: 3px;
+  background: #1d4ed8;
+}
+
+.menu-item.active .label { font-weight: 700; }
+
+.icon, .icon-pill { color: #9ca3af; display: inline-flex; align-items: center; justify-content: center; width: 20px; min-width: 20px; }
+.icon-pill {
+  width: 28px; height: 28px; border-radius: 8px; background: #1d4ed8; color: #ffffff;
+}
+.menu-item.active .icon { color: #1d4ed8; }
+.menu-item.active .icon-pill { background: #1e40af; }
+
+.folders .header { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 10px; color: #6b7280; font-weight: 700; }
+.folders .add { background: #e6f0ff; color: #1d4ed8; border: none; border-radius: 999px; padding: 2px 10px; font-size: 12px; cursor: pointer; }
+.folder-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.folder-list li { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 8px; }
+.folder-list li:hover { background: #f3f4f6; }
+.folder-label { color: #6b7280; font-weight: 500; font-size: 14px; }
+
+/* CSS folder icon with tab */
+.folder-icon {
+  position: relative;
+  width: 18px;
+  height: 14px;
+  border-radius: 3px;
+  display: inline-block;
+}
+.folder-icon::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 2px;
+  width: 8px;
+  height: 5px;
+  border-top-left-radius: 2px;
+  border-top-right-radius: 2px;
+  background: currentColor;
+}
+.folder-icon.office { color: #3b82f6; background: #3b82f6; }
+.folder-icon.personal { color: #fda4af; background: #fda4af; }
+.folder-icon.freelance { color: #facc15; background: #facc15; }
+
+.compose-wrap { margin-top: 12px; padding-top: 12px; border-top: 1px solid #eef2f7; }
+.compose {
+  width: 78%; height: 40px; padding: 0 12px; border: none; border-radius: 8px;
+  background: linear-gradient(180deg,#ff7a96 0%, #ff5b72 100%);
+  color: white; font-weight: 700; letter-spacing: .2px; cursor: pointer;
+  box-shadow: 0 10px 20px rgba(255, 91, 114, .30);
+  display: block; margin: 6px auto 8px;
+}
+.compose:hover { filter: brightness(0.99); box-shadow: 0 18px 32px rgba(255, 91, 114, .4); }

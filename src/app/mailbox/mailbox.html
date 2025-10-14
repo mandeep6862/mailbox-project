@@ -1,0 +1,29 @@
+<div class="mailbox-layout">
+  <app-left-nav class="sidebar" [selected]="selectedFolder" (folderSelected)="onFolderChange($event)"></app-left-nav>
+  <div class="content">
+    <div class="list-pane">
+      <app-message-list
+        [emails]="emails"
+        [selected]="selectedMessage"
+        (selectMessage)="onSelectMessage($event)">
+      </app-message-list>
+    </div>
+    <div class="detail-pane">
+      <div class="detail-toolbar">
+        <div class="actions">
+          <button title="Reply">↩</button>
+          <button title="Reply all">↪</button>
+          <button title="Forward">➜</button>
+          <button title="Archive">📁</button>
+          <button title="Delete">🗑️</button>
+        </div>
+        <div class="pager">
+          <span class="count">1/180</span>
+          <button title="Prev">‹</button>
+          <button title="Next">›</button>
+        </div>
+      </div>
+      <app-message-view *ngIf="selectedMessage" [message]="selectedMessage"></app-message-view>
+    </div>
+  </div>
+</div>

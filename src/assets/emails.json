@@ -1,0 +1,24 @@
+[
+{
+"id": "1",
+"senderName": "Sam Miller",
+"senderAvatar": "assets/avatar1.jpg",
+"subject": "Portfolio",
+"snippet": "Stop wasting time looking for files buried in folders...",
+"date": "2025-09-25T20:45:00Z",
+"unread": true,
+"body": "Hi Mike,\n\nLorem ipsum dolor sit amet...",
+"attachments": ["assets/a1.jpg","assets/a2.jpg","assets/a3.jpg"]
+},
+{
+"id": "2",
+"senderName": "Lily Jones",
+"senderAvatar": "assets/avatar2.jpg",
+"subject": "Invitations",
+"snippet": "It's always a pleasure to have you at my birthday...",
+"date": "2025-09-24T13:11:00Z",
+"unread": false,
+"body": "Thanks for the invite...",
+"attachments": []
+}
+]

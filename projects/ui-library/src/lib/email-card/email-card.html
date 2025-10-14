@@ -1,0 +1,22 @@
+<div class="email-card" [class.selected]="selected" [attr.aria-selected]="selected">
+  <div class="avatar" *ngIf="avatar">
+    <img [src]="avatar" [alt]="sender" />
+  </div>
+  <div class="content">
+    <div class="header">
+      <span class="sender" [class.unread]="unread">{{ sender }}</span>
+      <span class="date">{{ date }}</span>
+    </div>
+    <div class="subject" [class.unread]="unread">{{ subject }}</div>
+    <div class="snippet">{{ snippet }}</div>
+    <div class="attachments" *ngIf="attachmentsCount && attachmentsCount > 0">
+      <span class="paperclip" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7 13l5.5-5.5a3 3 0 114.243 4.243L9.828 18.657a5 5 0 11-7.071-7.071L11 3.343" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="attachments-link">{{ attachmentsCount }} Attachments</span>
+    </div>
+  </div>
+  <div class="unread-dot" *ngIf="unread" aria-hidden="true"></div>
+</div>

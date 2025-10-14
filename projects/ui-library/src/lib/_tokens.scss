@@ -1,0 +1,18 @@
+$border-color: #ddd;
+$hover-bg: #f8f8f8;
+$muted: #666;
+$primary: #2b6cb0;
+$nav-bg: #fafafa;
+$nav-hover: #eee;
+$active-bg: #e6f0fa;
+
+@mixin truncate($lines: 1) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@mixin elevation($y: 4px, $blur: 12px, $alpha: 0.12) {
+  box-shadow: 0 $y $blur rgba(0, 0, 0, $alpha);
+}

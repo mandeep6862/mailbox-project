@@ -1,0 +1,18 @@
+<div class="message-list">
+  <div class="search">
+    <input type="text" placeholder="Search" />
+  </div>
+  <div class="items">
+    <ui-email-card
+      *ngFor="let email of emails"
+      [sender]="email.sender"
+      [subject]="email.subject"
+      [snippet]="email.snippet"
+      [date]="email.date"
+      [avatar]="email.avatar"
+      [unread]="email.unread"
+      [selected]="selected === email"
+      (click)="select(email)">
+    </ui-email-card>
+  </div>
+</div>

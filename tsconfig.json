@@ -1,8 +1,9 @@
-/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
-/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
 {
+  /* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+  /* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
   "compileOnSave": false,
   "compilerOptions": {
+    "baseUrl": ".",
     "strict": true,
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
@@ -13,7 +14,13 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve"
+    "module": "preserve",
+    "paths": {
+      "ui-library": [
+        "projects/ui-library/src/public-api.ts",
+        "dist/ui-library"
+      ]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
@@ -29,6 +36,18 @@
     },
     {
       "path": "./tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/ui-library/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/ui-library/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/ui-library/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/ui-library/tsconfig.spec.json"
     }
   ]
 }
